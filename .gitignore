@@ -1,0 +1,10 @@
+results/levels_cache.npz
+__pycache__/
+*.aux
+*.log
+*.bbl
+*.blg
+*.out
+*Notes.bib
+*.fls
+*.fdb_latexmk

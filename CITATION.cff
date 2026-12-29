@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Dimmer light, faster reaction: Macroscopic quantum electrodynamics of radiative association near absorbing media"
+type: software
+authors:
+  - family-names: Shen
+    given-names: Chih-En
+    affiliation: "University of California, Los Angeles"
+date-released: 2026-12-28
+version: 0.1.0

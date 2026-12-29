@@ -1,0 +1,324 @@
+\documentclass[aip,jcp,reprint,amsmath,amssymb,superscriptaddress]{revtex4-2}
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\graphicspath{{figures/}}
+
+\newcommand{\rr}{\mathbf{r}_0}
+\newcommand{\G}{\mathbf{G}}
+\newcommand{\bmu}{\bm{\mu}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Imag}{\operatorname{Im}}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Frad}{F_{\mathrm{rad}}}
+\newcommand{\Fabs}{F_{\mathrm{abs}}}
+
+\begin{document}
+
+\title{Dimmer light, faster reaction: Macroscopic quantum electrodynamics of radiative association near absorbing media}
+
+\author{Chih-En Shen}
+\affiliation{Department of Chemistry and Biochemistry, University of California, Los Angeles, California 90095, USA}
+
+\date{28 December 2026}
+
+\begin{abstract}
+In radiative association, two colliding particles form a stable molecule only if they lose energy by emitting a photon. In vacuum, each photon therefore marks one reaction. We show that this count fails near an absorbing medium, and that it can fail in the wrong direction. Starting from macroscopic quantum electrodynamics, we derive the thermal rate constant for arbitrary dispersive and absorbing surroundings. In the weak-coupling limit the medium enters only through the trace of the imaginary part of the dyadic Green's function at the emission frequency. That trace separates into photons that reach the far field and energy absorbed by the medium. Both leave a bound molecule behind, so absorption is a dark channel that forms product. We evaluate the theory for $\mathrm{Si}+\mathrm{O}\to\mathrm{SiO}+h\nu$ through the $A\,^1\Pi\to X\,^1\Sigma^+$ transition at 1000~K near silver spheres. At 10~nm from a sphere of radius 500~nm, the far field holds half as many photons as in vacuum although the reaction is 12 times faster. With an inert NaCl shell on the same sphere, thinning the shell from 20 to 2~nm raises the mean rate from 2.2 to 36 times its vacuum value, while the far-field photon count stays between 0.51 and 0.55 of its vacuum value. We also give a relation that recovers the reaction rate from the measured far-field spectrum and two classical electromagnetic factors, without the molecular potentials or dipoles.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Two atoms that collide in a dilute gas cannot stay together unless they lose energy. In radiative association they lose it by emitting a photon.\cite{Bates1951,Nyman2015} The process forms molecules in interstellar gas, and its quantum theory in free space is well developed.\cite{Zygelman1988,Zygelman1990,Mies1969,Ayouz2011,Forrey2016,Cairnie2017,Gustafsson2019} In free space the reaction rate and the photon emission rate are the same quantity.
+
+The rate of spontaneous emission depends on the surroundings of the emitter.\cite{Purcell1946} Near a metal, an excited molecule can also pass its energy to the metal without emitting a photon, which quenches its fluorescence.\cite{Chance1978,Ruppin1982,Carminati2006,Anger2006} Macroscopic quantum electrodynamics (MQED) describes both effects for arbitrary dispersive and absorbing bodies through the dyadic Green's function.\cite{Gruner1996,Dung2000,Scheel2008} It has been applied to strongly coupled molecular emitters,\cite{Wang2019} and to internal conversion and fluorescence of a molecule on an equal footing.\cite{Tsai2024,Shen2025}
+
+These theories start from a molecule that is already excited. Radiative association starts from two particles that would otherwise separate, and this changes the meaning of quenching. For an excited molecule, absorption by the metal removes a photon that would have been emitted. For a colliding pair, absorption removes the energy that keeps the pair apart, and a bound molecule remains. Absorption should therefore add product while it reduces the light per product.
+
+Related ideas exist for other processes. In interatomic Coulombic electron capture, an atom binds a free electron by passing the excess energy to a neighboring atom instead of emitting a photon.\cite{Gokhberg2009,Bande2023} Dielectric surroundings have been included in the theory of interatomic Coulombic decay, which starts from a bound excited state.\cite{Hemmerich2018} Molecule formation has been studied in a single-mode cavity\cite{Cederbaum2024} and, with classical dynamics, in planar microcavities.\cite{Nguyen2025} Photonic crystals have been proposed to steer the decay of photoassociated molecules.\cite{PerezRios2017} To our knowledge, a thermal rate theory for radiative association in arbitrary absorbing media, which separates emitted photons from absorbed energy, has not been reported.
+
+Here we derive that theory (Sec.~\ref{sec:theory}), apply it to the formation of SiO near bare and coated silver spheres (Secs.~\ref{sec:methods} and \ref{sec:results}), and discuss its limits (Sec.~\ref{sec:discussion}). Figure~\ref{fig:channels} shows the two channels.
+
+\begin{figure*}
+\includegraphics{fig1_channels.pdf}
+\caption{\label{fig:channels}Radiative association near an absorbing body. (a) Si and O collide on the $A\,^1\Pi$ potential with energy $E$ and must lose $\hbar\omega_f=E-E_f$ to reach a bound level $f$ of the $X\,^1\Sigma^+$ state. The curves are those used in this work, based on Fig.~1 of Ref.~\onlinecite{Cairnie2017}. The bound level is schematic. (b) The energy leaves as a photon or is absorbed by the metal. Both channels leave a bound SiO molecule. An inert shell keeps the reactants off the metal but does not close the dark channel.}
+\end{figure*}
+
+\section{Theory}\label{sec:theory}
+
+\subsection{Model}
+
+Reactants $A$ and $B$ form a dilute thermal gas and react at position $\rr$ outside bodies described by a permittivity $\varepsilon(\mathbf r,\omega)$. The Hamiltonian in the multipolar, electric-dipole form is
+\begin{align}
+\hat H={}&\hat H_M+\int\! d^3r\int_0^\infty\! d\omega\,\hbar\omega\,\hat{\mathbf f}^\dagger(\mathbf r,\omega)\cdot\hat{\mathbf f}(\mathbf r,\omega)\nonumber\\
+&-\hat{\bmu}\cdot\hat{\mathbf E}(\rr),\label{eq:H}
+\end{align}
+where $\hat H_M$ describes the electrons and nuclei of the pair and $\hat{\mathbf f}$ are the bosonic fields of the medium-assisted electromagnetic field. The electric field is\cite{Gruner1996,Dung2000,Scheel2008}
+\begin{align}
+\hat{\mathbf E}(\rr)={}&i\sqrt{\frac{\hbar}{\pi\varepsilon_0}}\int_0^\infty\! d\omega\,\frac{\omega^2}{c^2}\int\! d^3s\,\sqrt{\Imag\varepsilon(\mathbf s,\omega)}\nonumber\\
+&\times\G(\rr,\mathbf s,\omega)\cdot\hat{\mathbf f}(\mathbf s,\omega)+\mathrm{H.c.},\label{eq:E}
+\end{align}
+and the Green's function obeys
+\begin{equation}
+\Big[\nabla\times\nabla\times-\frac{\omega^2}{c^2}\varepsilon(\mathbf r,\omega)\Big]\G(\mathbf r,\mathbf r',\omega)=\mathbf 1\,\delta(\mathbf r-\mathbf r').\label{eq:Green}
+\end{equation}
+
+The initial states are scattering states $|\psi^{JM}_{E n}\rangle$ of $\hat H_M$ with total angular momentum $J,M$ and reactant channel $n$, normalized as $\langle E'|E\rangle=\delta(E-E')$, times the field vacuum. The final states are $|f\rangle\,|1_k(\mathbf s,\omega)\rangle$, where $f$ is a bound level of the product and one quantum of the medium-assisted field is excited.
+
+We assume that (i) the reactants are in thermal equilibrium and randomly oriented, (ii) the pair is small compared with the scale on which the field varies, (iii) the coupling to the field is weak, and (iv) the medium changes the emission but not the potentials or the scattering states.
+
+\subsection{Thermal rate constant}
+
+Consider one pair in a volume $V$. Its partition function is $Q_rV$, where $Q_r$ is the reactant partition function per unit volume. The mean transition rate of the pair is
+\begin{equation}
+\langle\Gamma\rangle=\frac{1}{Q_rV}\int_0^\infty\! dE\,e^{-\beta E}\sum_{J,M,n}\Gamma^{JM}_{n}(E),
+\end{equation}
+and the bimolecular rate constant is $k=V\langle\Gamma\rangle$. The volume cancels:
+\begin{equation}
+k=\frac{1}{Q_r}\int_0^\infty\! dE\,e^{-\beta E}\sum_{J,M,n}\Gamma^{JM}_{n}(E).\label{eq:kGamma}
+\end{equation}
+This is the form of the exact rate expression of quantum reaction theory,\cite{Miller1974,Miller1983,Miller1993} with the reaction probability replaced by $h\Gamma$ (Appendix~\ref{app:S}).
+
+For weak coupling, $\Gamma$ follows from Fermi's golden rule,
+\begin{align}
+\Gamma^{JM}_{n}={}&\frac{2\pi}{\hbar}\sum_{f,k}\int\! d^3s\int_0^\infty\! d\omega\,\delta(E-E_f-\hbar\omega)\nonumber\\
+&\times\big|\langle f;1_k(\mathbf s,\omega)|\hat{\bmu}\cdot\hat{\mathbf E}(\rr)|\psi^{JM}_{En};0\rangle\big|^2.\label{eq:FGR}
+\end{align}
+Let $\bmu_f=\langle f|\hat{\bmu}|\psi^{JM}_{En}\rangle$. Only the $\hat{\mathbf f}^\dagger$ part of Eq.~(\ref{eq:E}) contributes, and the sum over field states contains
+\begin{align}
+\frac{\omega^2}{c^2}\!\int\! d^3s\,\Imag\varepsilon(\mathbf s,\omega)&\,\G(\rr,\mathbf s,\omega)\,\G^\dagger(\rr,\mathbf s,\omega)\nonumber\\
+&=\Imag\G(\rr,\rr,\omega).\label{eq:identity}
+\end{align}
+Equation~(\ref{eq:FGR}) then becomes
+\begin{equation}
+\Gamma^{JM}_{n}(E)=\sum_f\frac{2\omega_f^2}{\hbar\varepsilon_0c^2}\,\bmu_f\cdot\Imag\G(\rr,\rr,\omega_f)\cdot\bmu_f^*,\label{eq:Gammatensor}
+\end{equation}
+with $\hbar\omega_f=E-E_f>0$. For a prepared excited molecule this is the known MQED decay rate.\cite{Dung2000}
+
+The pair has no preferred orientation, so we sum over $M$ and over the projections $M'$ of the final level. The tensor $T_{ij}=\sum_{MM'}\mu_{f,i}\mu^*_{f,j}$ is unchanged by any rotation, because rotations only mix states within the two complete sets. It must therefore be proportional to $\delta_{ij}$, and its trace fixes the constant:
+\begin{equation}
+T_{ij}=\frac{\delta_{ij}}{3}(2J+1)\,\big|\langle f|\bmu|\psi^{J}_{En}\rangle\big|^2,\label{eq:iso}
+\end{equation}
+where $|\langle f|\bmu|\psi^{J}_{En}\rangle|^2$ is summed over $M'$ and averaged over $M$. Inserting Eqs.~(\ref{eq:Gammatensor}) and (\ref{eq:iso}) into Eq.~(\ref{eq:kGamma}) gives the main result,
+\begin{align}
+k(T;\rr)={}&\frac{1}{Q_r}\int_0^\infty\! dE\,e^{-\beta E}\sum_J(2J+1)\sum_{n,f}\frac{2\omega_f^2}{3\hbar\varepsilon_0c^2}\nonumber\\
+&\times\big|\langle f|\bmu|\psi^{J}_{En}\rangle\big|^2\,\Tr\Imag\G(\rr,\rr,\omega_f).\label{eq:main}
+\end{align}
+The medium makes the rate depend on $M$, but the thermal sum over $M$ keeps the factor $2J+1$ and leaves only the trace. For oriented reactants the full tensor in Eq.~(\ref{eq:Gammatensor}) is needed.
+
+\subsection{Separation of molecule and medium}
+
+In vacuum $\Imag\G_0=(\omega/6\pi c)\mathbf 1$. We define the orientation-averaged decay factor
+\begin{equation}
+F(\rr,\omega)=\frac{2\pi c}{\omega}\Tr\Imag\G(\rr,\rr,\omega),\label{eq:F}
+\end{equation}
+which is 1 in vacuum, and the vacuum photon spectrum of the reaction,
+\begin{align}
+s_0(\omega,T)={}&\frac{1}{Q_r}\int_0^\infty\! dE\,e^{-\beta E}\sum_J(2J+1)\sum_{n,f}\frac{\omega_f^3}{3\pi\varepsilon_0\hbar c^3}\nonumber\\
+&\times\big|\langle f|\bmu|\psi^{J}_{En}\rangle\big|^2\,\delta(\omega-\omega_f).
+\end{align}
+Equation~(\ref{eq:main}) then takes the compact form
+\begin{equation}
+k(T;\rr)=\int_0^\infty\! d\omega\,s_0(\omega,T)\,F(\rr,\omega).\label{eq:compact}
+\end{equation}
+All molecular information is in $s_0$, and all information on the surroundings is in $F$. For $F=1$, Eq.~(\ref{eq:compact}) is the usual free-space rate constant.
+
+\subsection{Bright and dark channels}
+
+For finite bodies in vacuum, the energy that leaves the pair either crosses a distant sphere or is absorbed. Correspondingly, $F=\Frad+\Fabs$ with
+\begin{align}
+\Frad&=2\pi\lim_{r\to\infty}r^2\!\oint\! d\Omega\,\Tr\big[\G(\mathbf r,\rr)\G^\dagger(\mathbf r,\rr)\big],\label{eq:Frad}\\
+\Fabs&=\frac{2\pi\omega}{c}\int_{\rm bodies}\!\! d^3s\,\Imag\varepsilon\,\Tr\big[\G(\rr,\mathbf s)\G^\dagger(\rr,\mathbf s)\big].\label{eq:Fabs}
+\end{align}
+The rate of far-field emission and the reaction rate are
+\begin{equation}
+k_{\rm rad}=\int_0^\infty\! d\omega\,s_0\Frad,\qquad k=k_{\rm rad}+\int_0^\infty\! d\omega\,s_0\Fabs.\label{eq:channels}
+\end{equation}
+For passive media $\Fabs\ge0$ and hence $k_{\rm rad}\le k$. Equality holds only when nothing is absorbed. Equation~(\ref{eq:channels}) contains the central point of this paper: absorption lowers the number of photons per product, but it adds to the number of products. Nothing requires $k_{\rm rad}$ and $k$ to change in the same direction when the surroundings change.
+
+At a small distance $d$ from a flat or weakly curved surface the total factor approaches the quasistatic form
+\begin{equation}
+F\simeq\frac{1}{4}\Big(\frac{c}{\omega d}\Big)^{3}\Imag\frac{\varepsilon(\omega)-1}{\varepsilon(\omega)+1},\label{eq:near}
+\end{equation}
+which is entirely absorption.
+
+\subsection{Low-density limit}
+
+Equation~(\ref{eq:main}) assumes that all unbound states, including long-lived quasibound levels behind a centrifugal barrier, are thermally populated. In a very dilute gas these levels are filled only by tunneling, and emission depletes them.\cite{Forrey2013,Cairnie2017} For a discretized set of unbound levels $u$ with tunneling rate $\gamma_u$, the rate constant becomes
+\begin{equation}
+k=\frac{P}{Q_T}\sum_u(2J_u+1)\,e^{-\beta E_u}\,\frac{\Gamma_u}{1+\Gamma_u/\gamma_u},\label{eq:low}
+\end{equation}
+with $\Gamma_u=\sum_fA_{uf}F(\omega_{uf})$, where $A_{uf}$ are vacuum Einstein coefficients, $Q_T$ is the translational partition function per volume, and $P$ is the statistical weight of the entrance channel. The far-field rate has $\Gamma_u$ in the numerator replaced by $\sum_fA_{uf}\Frad(\omega_{uf})$. The limit $\gamma_u\to\infty$ recovers Eq.~(\ref{eq:main}). A medium therefore speeds up a tunneling-limited level less than it speeds up direct association.
+
+\subsection{Reaction rate from the far-field spectrum}\label{sec:inversion}
+
+The far-field photon spectrum is $s_{\rm rad}(\omega)=s_0(\omega)\Frad(\omega)$. Eliminating $s_0$ from Eq.~(\ref{eq:compact}) gives
+\begin{equation}
+k=\int_0^\infty\! d\omega\,s_{\rm rad}(\omega)\,\frac{F(\omega)}{\Frad(\omega)}.\label{eq:inversion}
+\end{equation}
+The spectrum is measurable in absolute units, and $F$ and $\Frad$ follow from classical electrodynamics. The potentials and dipoles of the reacting pair are not needed. Equation~(\ref{eq:inversion}) also holds in the low-density limit, because the populations are common to both channels. For reactants spread over a region, $F$ and $\Frad$ are replaced by their averages over that region. If the detector collects only part of the solid angle, $\Frad$ is replaced by the corresponding part of Eq.~(\ref{eq:Frad}).
+
+\subsection{Contrast with chemiluminescence}
+
+In metal-enhanced chemiluminescence, a reaction first forms an excited product, which then emits. The surroundings change the yield of that second step. With reaction rate $k_{\rm chem}$, vacuum emission rate $\Gamma_0$, and intrinsic nonradiative rate $\gamma_{\rm nr}$, the photon rate is
+\begin{equation}
+I=k_{\rm chem}\,\frac{\Gamma_0\Frad}{\Gamma_0F+\gamma_{\rm nr}},
+\end{equation}
+and $k_{\rm chem}$ does not contain $F$. This agrees with how experiments have been interpreted: Chowdhury \textit{et al.}\cite{Chowdhury2006} and Dadadzhanov \textit{et al.}\cite{Dadadzhanov2021} attribute the electromagnetic part of the enhancement to the emission step and treat catalysis separately. In radiative association the loss of energy is itself the reactive step, so $F$ multiplies the rate of product formation. The present theory applies to reactions of this second kind only.
+
+\section{Computational details}\label{sec:methods}
+
+\subsection{SiO formation}
+
+We treat $\mathrm{Si}(^3P)+\mathrm{O}(^3P)\to\mathrm{SiO}(X\,^1\Sigma^+)+h\nu$ through the $A\,^1\Pi$ state. Other entrance channels are left out. The potentials and the transition dipole are those of Forrey \textit{et al.}\cite{Forrey2016} and Cairnie \textit{et al.}\cite{Cairnie2017} We recovered them from the vector graphics of Fig.~1 of Ref.~\onlinecite{Cairnie2017}, where the plotted points lie 0.1~bohr apart, and joined them to the long-range coefficients given there. The recovered well depths are 8.272 and 2.966~eV, against 8.275 and 2.969~eV in that work.
+
+For each $J<300$ we diagonalized the radial Hamiltonians of both states in a sine basis on 2--20~bohr with a spacing of 0.025~bohr. Einstein coefficients to all bound levels of the $X$ state were summed with $\Pi\to\Sigma$ H\"onl--London factors, and $P=2/81$. Tunneling rates of quasibound levels were obtained semiclassically. Appendix~\ref{app:numerics} gives convergence tests.
+
+\subsection{Decay factors}
+
+For a dipole at distance $r$ from the center of a sphere with outer radius $b$, let $y=\omega r/c$ and let $\psi_l$ and $\xi_l$ be the Riccati--Bessel functions. The averaged factors are
+\begin{align}
+F={}&1-\frac12\Real\sum_{l\ge1}(2l+1)\Big\{a_l\Big[\frac{l(l+1)\xi_l^2}{y^4}\nonumber\\
+&+\frac{\xi_l'^2}{y^2}\Big]+b_l\frac{\xi_l^2}{y^2}\Big\},\label{eq:Mie}\\
+\Frad={}&\frac12\sum_{l\ge1}(2l+1)\Big\{\frac{l(l+1)}{y^4}|\psi_l-a_l\xi_l|^2\nonumber\\
+&+\frac{|\psi_l'-a_l\xi_l'|^2}{y^2}+\frac{|\psi_l-b_l\xi_l|^2}{y^2}\Big\},\label{eq:Mierad}
+\end{align}
+where all functions are taken at $y$. They follow from the known results for perpendicular and parallel dipoles near a sphere\cite{Ruppin1982} as $F=(F_\perp+2F_\parallel)/3$. The scattering coefficients $a_l$ and $b_l$ are those of a sphere or a coated sphere\cite{Aden1951,Bohren1998} and are given in Appendix~\ref{app:mie}. We used measured optical constants for Ag and Au,\cite{Johnson1972} Al,\cite{Rakic1995} NaCl,\cite{Li1976} and SiO$_2$,\cite{Malitson1965} taken from a public database.\cite{Polyanskiy2024} The shells are treated as lossless.
+
+\section{Results}\label{sec:results}
+
+\subsection{Vacuum reference}
+
+\begin{figure*}
+\includegraphics{fig2_vacuum.pdf}
+\caption{\label{fig:vacuum}SiO formation in vacuum. (a) Rate constants from this work (symbols) and the published fits of Ref.~\onlinecite{Cairnie2017} (lines) with all unbound levels in equilibrium and in the low-density limit. (b) Normalized vacuum photon spectrum at 1000~K (blue, left axis) and the escape fraction $\Frad/F$ (orange, right axis) at 10~nm from silver spheres of radius $a=20$~nm (solid) and 500~nm (dashed).}
+\end{figure*}
+
+The computed lifetime of $A\,^1\Pi(v=0)$ is 29.54~ns, against 29.5~ns in Ref.~\onlinecite{Cairnie2017}. Figure~\ref{fig:vacuum}(a) compares the rate constants with the published fits. The equilibrium values agree within 5\% from 100 to 3000~K, and the low-density values within 7\%. At 1000~K the equilibrium rate constant is $k_0=1.39\times10^{-16}$~cm$^3$\,s$^{-1}$.
+
+The photon spectrum [Fig.~\ref{fig:vacuum}(b)] has a median energy of 5.6~eV, and 90\% of it lies between 3.9 and 6.3~eV. The escape fraction varies strongly across this range. At 10~nm from a sphere of radius 20~nm it is 1.4\% at 3.6~eV and 19\% at 6~eV. Unless stated otherwise, the results below are for 1000~K and equilibrium populations.
+
+\subsection{Distance from the sphere}
+
+\begin{figure*}
+\includegraphics{fig3_distance.pdf}
+\caption{\label{fig:distance}Reaction rate and far-field photon rate near spheres of radius 20~nm at 1000~K, relative to vacuum. (a) Silver, with equilibrium populations and in the low-density limit. (b) Silver, gold, and aluminum with equilibrium populations. The dotted lines mark the vacuum value.}
+\end{figure*}
+
+Figure~\ref{fig:distance} shows the rates near spheres of radius 20~nm. At 10~nm from silver the reaction is 8.4 times faster than in vacuum, but only 27\% more photons reach the far field. Of the total rate, 85\% is dark. The enhancement falls below 2\% at 50~nm. At small distance it grows as $d^{-3}$, as expected from Eq.~(\ref{eq:near}).
+
+The ordering of the metals depends on what is measured. At the same distance of 10~nm, the reaction is fastest near silver, then gold (6.9), then aluminum (3.4). Far-field emission is strongest near aluminum. Silver and gold absorb strongly at these photon energies, whereas aluminum absorbs less and returns more of the energy as light.
+
+The relative rates depend only weakly on temperature, because the photon spectrum does. At 10~nm from silver the enhancement is 8.5 at 300~K. In the low-density limit it is 6.5, because quasibound levels are then limited by tunneling.
+
+\subsection{Size of the sphere}
+
+\begin{figure}
+\includegraphics{fig4_radius.pdf}
+\caption{\label{fig:radius}Effect of the silver radius for reactants spread uniformly 10--30~nm from the surface at 1000~K. The shaded region is the part of the reaction rate whose energy is absorbed by the silver.}
+\end{figure}
+
+Figure~\ref{fig:radius} shows averages over a shell 10--30~nm from the surface. The mean reaction rate rises with radius from 1.02 at $a=2$~nm to 3.7 at 500~nm, and it levels off once the surface looks flat to the reactants. The far-field photon rate does the opposite. It equals the vacuum value within 1\% up to 20~nm and then falls to 0.56. A larger sphere thus makes the reaction faster and the light dimmer.
+
+\subsection{Inert shell}
+
+A metal surface may also catalyze the reaction by contact. An inert spacer suppresses contact, a strategy already used with 2~nm of SiO$_2$ in chemiluminescence.\cite{Dadadzhanov2021} We therefore coated the silver with NaCl, which is transparent at the relevant photon energies.
+
+The shell does not close the dark channel. For reactants held 12~nm from a silver sphere of radius 500~nm, filling 10~nm of the gap with NaCl raises the reaction rate from 7.6 to 11.1 times its vacuum value while the photon rate only changes from 0.52 to 0.50. The same thickness of SiO$_2$ gives 11.1 and 0.51.
+
+\begin{figure}
+\includegraphics{fig5_nacl.pdf}
+\caption{\label{fig:nacl}Silver spheres of radius 20, 100, and 500~nm with a NaCl shell at 1000~K, averaged over reactants 1--20~nm outside the shell. The reaction rate changes strongly with the shell thickness and the far-field photon rate hardly does. Values at 2--3~nm are order-of-magnitude estimates (Sec.~\ref{sec:discussion}).}
+\end{figure}
+
+Figure~\ref{fig:nacl} shows the mean rates within 20~nm of the shell as a function of its thickness. For $a=500$~nm, going from 20 to 2~nm of NaCl raises the reaction rate from 2.2 to 36, a factor of 16. Over the same range the far-field photon rate stays between 0.51 and 0.55. An observer who counts photons would conclude that the shell thickness does not matter. The low-density limit gives the same picture: the reaction rate changes from 1.9 to 25 and the photon rate stays between 0.47 and 0.51.
+
+\subsection{Photon counts and reaction rates}
+
+\begin{table}
+\caption{\label{tab:count}Reaction rate $k$ and far-field photon rate $k_{\rm rad}$ near bare silver spheres at 1000~K, relative to vacuum. The ratio $k/k_{\rm rad}$ is the factor by which a photon count underestimates the rate. The last column corrects the photon count with the escape fraction at the mean photon energy only.}
+\begin{ruledtabular}
+\begin{tabular}{cccccc}
+$a$ (nm) & $d$ (nm) & $k/k_0$ & $k_{\rm rad}/k_0$ & $k/k_{\rm rad}$ & mean-energy \\
+\colrule
+20  & 2  & 1063 & 2.94 & 361 & 1392\\
+20  & 5  & 65.7 & 1.90 & 34.6 & 72.6\\
+20  & 10 & 8.39 & 1.27 & 6.6 & 7.94\\
+20  & 20 & 1.75 & 0.99 & 1.8 & 1.64\\
+100 & 10 & 11.1 & 0.85 & 13.0 & 10.7\\
+500 & 10 & 11.7 & 0.51 & 23.0 & 11.2\\
+500 & 20 & 2.80 & 0.56 & 5.0 & 2.76\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Table~\ref{tab:count} compares photon counts with reaction rates. At 10~nm from the largest sphere, a photon count suggests that the reaction runs at half its vacuum rate, whereas it runs 12 times faster. The count is wrong by a factor of 23, and it gives the wrong sign for the change.
+
+Equation~(\ref{eq:inversion}) removes this error. Applied to the computed far-field spectra, it returns the reaction rates in Table~\ref{tab:count} to numerical precision. This confirms the algebra but is not an experimental test. A simpler correction uses the escape fraction at the mean photon energy alone. It is within 6\% at 10--20~nm but too high by 31\% at 2~nm, so the full spectrum matters mainly close to the metal.
+
+\section{Discussion}\label{sec:discussion}
+
+\textit{Weak coupling.} The largest vacuum emission rate of any level in the calculation is $2.1\times10^{7}$~s$^{-1}$. Even with $F=10^3$, the corresponding width $\hbar\Gamma$ is about 14~$\mu$eV, far below both the thermal energy and the energy scale on which $F$ changes. The golden rule fails when $F$ has a sharp resonance or when $h\Gamma$ approaches one. The low-density expression, Eq.~(\ref{eq:low}), respects the unitarity bound for isolated narrow resonances. A structured or strongly coupled field needs a non-Markovian treatment with the memory kernel set by $\omega^2\Imag\G$.
+
+\textit{Short distances.} The bodies are described by local bulk permittivities, and the pair is a point dipole. Both assumptions weaken within 2--3~nm of a metal, and bulk constants are uncertain for silver radii of 5~nm and below. Results in those ranges are estimates of magnitude. The optical data matter as well: replacing the silver constants of Ref.~\onlinecite{Johnson1972} by those of Ref.~\onlinecite{Hagemann1975} lowers the enhancement near the 20~nm sphere from 65.7 to 52.6 at 5~nm and from 8.4 to 7.0 at 10~nm.
+
+\textit{Surface chemistry.} We compute the electromagnetic channel only. Adsorption and reaction on the shell itself, changes of the potentials near the surface, and heating of the particle are not included. SiO formation through the $A$ state is slow, with rate constants of order $10^{-16}$ to $10^{-15}$~cm$^3$\,s$^{-1}$ in Fig.~\ref{fig:radius} and for shells of 5~nm or more in Fig.~\ref{fig:nacl}, so surface reactions could dominate in practice. We chose this reaction because its vacuum rates are known and test the calculation. NaCl melts near 1074~K, so an experiment at these gas temperatures would need colder particles.
+
+\textit{Generality.} Equations~(\ref{eq:main})--(\ref{eq:inversion}) do not depend on the shape of the bodies or on the choice of reaction. They apply to any bimolecular process that is completed by the loss of one quantum through an electric-dipole transition. Stimulated emission by a thermal field can be added through a factor $1+\bar n(\omega)$ in the integrand.
+
+\section{Conclusions}
+
+We derived the thermal rate constant of radiative association for arbitrary dispersive and absorbing surroundings. The medium enters through $\Tr\Imag\G$ at the emission frequency, which splits into a bright channel and a dark channel. Both form product. Near an absorbing body the photon count is therefore only a lower bound on the reaction rate, and the two can change in opposite directions. For SiO formation near silver, the light can halve while the reaction accelerates 12-fold, and a thin inert shell can change the reaction rate 16-fold without a visible change in the light. The reaction rate can be recovered from the far-field spectrum if the two classical factors $F$ and $\Frad$ are known.
+
+\section*{Data availability}
+The code, the input data, and the numerical results behind every figure and table are in the repository that accompanies this manuscript.
+
+\appendix
+
+\section{Relation to the S matrix}\label{app:S}
+
+The exact bimolecular rate constant is\cite{Miller1974,Miller1983,Miller1993}
+\begin{equation}
+k=\frac{1}{hQ_r}\int_0^\infty\! dE\,e^{-\beta E}\sum_J(2J+1)\sum_{n,p}\big|S^J_{pn}(E)\big|^2,\label{eq:Miller}
+\end{equation}
+where $p$ runs over product channels. In radiative association a product channel is a bound level $f$ together with one excitation $\kappa$ of the medium-assisted field. To first order in the coupling and with energy-normalized states,
+\begin{equation}
+S_{f\kappa,n}=-2\pi i\,\langle f;1_\kappa|\hat H_{\rm int}|\psi_{En};0\rangle .
+\end{equation}
+Squaring and summing gives $4\pi^2\sum|\langle\cdots\rangle|^2$. The golden rule gives $\Gamma=(2\pi/\hbar)\sum|\langle\cdots\rangle|^2$ for the same sum. Since $4\pi^2=h\,(2\pi/\hbar)$,
+\begin{equation}
+\sum_{f,\kappa}|S_{f\kappa,n}|^2=h\,\Gamma_n .
+\end{equation}
+The factor $h$ cancels the prefactor $1/h$ in Eq.~(\ref{eq:Miller}), which yields Eq.~(\ref{eq:kGamma}). The $S$ matrix of the collision without emission is contained in the scattering states $\psi_{En}$. Beyond first order, the probability follows from the loss of flux in the channels $n'$ without emission, $P_n=1-\sum_{n'}|S_{n'n}|^2$, as in optical-potential treatments.\cite{Mies1969,Zygelman1988}
+
+\section{Scattering coefficients of a coated sphere}\label{app:mie}
+
+Let the core have radius $a$ and refractive index $m_1$, the shell outer radius $b$ and index $m_2$, and let $q=\omega/c$. Define the logarithmic derivatives $D_l(z)=\psi_l'(z)/\psi_l(z)$ and $G_l(z)=\xi_l'(z)/\xi_l(z)$, and write $u=m_2qa$, $v=m_2qb$, $x=qb$, and $m=m_1/m_2$. With
+\begin{align}
+\sigma_l&=\frac{\psi_l(u)}{\xi_l(u)}\,\frac{\xi_l(v)}{\psi_l(v)},\nonumber\\
+\alpha_l&=\sigma_l\,\frac{D_l(m_1qa)/m-D_l(u)}{D_l(m_1qa)/m-G_l(u)},\nonumber\\
+\beta_l&=\sigma_l\,\frac{m\,D_l(m_1qa)-D_l(u)}{m\,D_l(m_1qa)-G_l(u)},
+\end{align}
+the effective logarithmic derivatives at the outer surface are
+\begin{equation}
+H^a_l=\frac{D_l(v)-\alpha_lG_l(v)}{1-\alpha_l},\qquad
+H^b_l=\frac{D_l(v)-\beta_lG_l(v)}{1-\beta_l},
+\end{equation}
+and the coefficients in Eqs.~(\ref{eq:Mie}) and (\ref{eq:Mierad}) are
+\begin{align}
+a_l&=\frac{\psi_l(x)}{\xi_l(x)}\,\frac{H^a_l/m_2-D_l(x)}{H^a_l/m_2-G_l(x)},\nonumber\\
+b_l&=\frac{\psi_l(x)}{\xi_l(x)}\,\frac{m_2H^b_l-D_l(x)}{m_2H^b_l-G_l(x)}.
+\end{align}
+A bare sphere has $H^a_l=H^b_l=D_l(m_1qa)$ and $m_2$ replaced by $m_1$ in the last two equations. We evaluated all products through ratios, which avoids overflow for thousands of multipoles.
+
+The code reproduces the bare sphere when the shell index is set to one, a larger silver sphere when the shell is made of silver, $F=\Frad$ when all materials are lossless, $F\to1$ far away, and the planar limit for an 8~$\mu$m sphere within 0.1\%.
+
+\section{Numerical tests}\label{app:numerics}
+
+For the vacuum rates, runs with a box of 35~bohr and with a spacing of 0.020~bohr, both sampled at every fourth $J$, agree with the reference within 1\% at 1000--3000~K and within 7\% at 300~K, where the sparse sampling of $J$ matters. Replacing the long-range tail of the $A$ potential beyond 6~bohr by a weaker one changed the equilibrium rate at 1000~K by 0.1\% and the low-density rate by 4\%. The relative rates near the spheres depend on the vacuum calculation only through the shape of $s_0(\omega)$. Photon energies below 0.65~eV, where the optical data for silver and gold end, were assigned $F=1$. Including them for aluminum changed the enhancement by less than 0.2\%. The refractive index of NaCl was extrapolated above 6.2~eV, which affects 8\% of the photons. Averages over distance used eight-point Gauss--Legendre quadrature with weight $r^2$.
+
+\bibliography{refs}
+
+\end{document}
