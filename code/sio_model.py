@@ -80,14 +80,21 @@ def _sine_dvr(dr, rmax, rmin=2.0):
 
 
 def solve(j_values, dr=0.025, rmax=20.0, emax=0.16):
-    """Unbound (E > 0) levels u of A 1Pi for each J: J, energy, tunnelling rate (1/s) and
-    spontaneous emission rate into bound X levels, binned by photon energy."""
+    """Unbound (E > 0) levels of A 1Pi and their emission into bound X levels.
+
+    Returns (lifetime of v=0, free, quasi).
+    free  = (J, E, A)          levels that reach the continuum freely; A is the emission rate
+                               per photon-energy bin, averaged over the two parity components
+    quasi = (J, E, tun, P, Q, R) levels behind a centrifugal barrier with tunnelling rate tun;
+                               P, Q, R are emission rates to J-1, J, J+1. The e parity component
+                               emits P + R, the f component Q, each with total Honl-London weight 1.
+    """
     vx, va, dip = load_curves()
     r, t = _sine_dvr(dr, rmax)
     m, ea, ex = dip(r), va(r), vx(r)
     rf = np.linspace(2.0, 60.0, 12000)
     vf0, h = va(rf), rf[1] - rf[0]
-    cache, out, lifetime = {}, [], None
+    cache, free, quasi, lifetime = {}, [], [], None
 
     def bound_x(j):
         if j not in cache:
@@ -98,8 +105,8 @@ def solve(j_values, dr=0.025, rmax=20.0, emax=0.16):
     for j in j_values:
         cen = (j * (j + 1) - 1) / (2 * MU)
         e, c = eigh(t + np.diag(ea + cen / r**2), subset_by_value=(-1.0, emax), driver="evr")
-        a_bin = np.zeros((len(e), NB))
-        for jp, hl in ((j - 1, (j + 1) / (2 * (2 * j + 1))), (j, 0.5), (j + 1, j / (2 * (2 * j + 1)))):
+        branch = np.zeros((3, len(e), NB))
+        for k, (jp, hl) in enumerate(((j - 1, (j + 1) / (2 * j + 1)), (j, 1.0), (j + 1, j / (2 * j + 1)))):
             ef, cf = bound_x(jp)
             if len(ef) == 0:
                 continue
@@ -107,48 +114,102 @@ def solve(j_values, dr=0.025, rmax=20.0, emax=0.16):
             a = 4 / 3 * ALPHA**3 * np.where(w > 0, w, 0) ** 3 * ((c * m[:, None]).T @ cf) ** 2 * hl / AU_TIME
             b = np.clip((w * HARTREE_EV / DE).astype(int), 0, NB - 1)
             for i in range(len(e)):
-                a_bin[i] += np.bincount(b[i], a[i], NB)
+                branch[k, i] = np.bincount(b[i], a[i], NB)
         if j == 1:
-            lifetime = 1 / a_bin[0].sum()
+            lifetime = 2 / branch[:, 0].sum()
         for old in [q for q in cache if q < j - 1]:
             del cache[old]
         up = e > 0
-        e, c, a_bin = e[up], c[:, up], a_bin[up]
+        e, c, branch = e[up], c[:, up], branch[:, up]
         vf = vf0 + cen / rf**2
         ib = np.argmax(np.where(rf > 3.1, vf, -9))
-        rate = np.full(len(e), np.inf)          # inf: free or above the barrier
         for i, en in enumerate(e):
             if en < vf[ib] and (c[r < rf[ib], i] ** 2).sum() > 0.5:
                 inside = (rf < rf[ib]) & (vf < en)
                 barrier = (rf >= rf[np.where(inside)[0][-1]]) & (vf > en)
                 period = 2 * MU * np.sum(h / np.sqrt(2 * MU * np.maximum(en - vf[inside], 1e-7)))
-                rate[i] = np.exp(-2 * np.sum(h * np.sqrt(2 * MU * (vf[barrier] - en)))) / period / AU_TIME
-        out.append((np.full(len(e), j), e, rate, a_bin))
-    return lifetime, [np.concatenate([o[k] for o in out]) for k in range(4)]
+                tun = np.exp(-2 * np.sum(h * np.sqrt(2 * MU * (vf[barrier] - en)))) / period / AU_TIME
+                quasi.append((j, en, tun, *branch[:, i].astype(np.float32)))
+            else:
+                free.append((j, en, (0.5 * branch[:, i].sum(0)).astype(np.float32)))
+    pack = lambda rows, n: tuple(np.array([q[k] for q in rows]) for k in range(n))
+    return lifetime, pack(free, 3), pack(quasi, 6)
 
 
-class Vacuum:
-    """Thermal rates; f and frad are decay factors on BINS (None = vacuum)."""
+class Rates:
+    """Thermal rate constants of SiO formation, in cm^3/s.
 
-    def __init__(self, levels, j_step=1):
-        self.j, self.e, self.tun, self.a = levels
+    Surroundings enter as tensors (f_perp, f_par, frad_perp, frad_par) on BINS, with one
+    symmetry axis (the radial direction of a sphere). None means vacuum.
+    """
+
+    def __init__(self, free, quasi, j_step=1):
+        self.jf, self.ef, self.af = free
+        self.jq, self.eq, self.tun, self.p, self.q, self.r = quasi
         self.step = j_step
+        j = self.jq[:, None].astype(float)
+        m = np.arange(0, int(self.jq.max()) + 1)[None].astype(float)
+        self.wm = np.where(m > j, 0.0, np.where(m == 0, 1.0, 2.0))       # +-M are equivalent
+        # share of the emission of level J, M that is polarised along the axis, by branch
+        self.zp = np.clip((j**2 - m**2) / (j * (2 * j - 1)), 0, None)
+        self.zq = m**2 / (j * (j + 1))
+        self.zr = ((j + 1) ** 2 - m**2) / ((j + 1) * (2 * j + 3))
 
-    def _weights(self, temp):
+    def _w(self, temp, j, e):
         qt = (MU * KB * temp / (2 * np.pi)) ** 1.5
-        return self.step * P_STAT * BOHR_CM**3 / qt * (2 * self.j + 1) * np.exp(-self.e / (KB * temp))
+        return self.step * P_STAT * BOHR_CM**3 / qt * np.exp(-e / (KB * temp))
 
-    def spectrum(self, temp):
-        return self._weights(temp) @ self.a       # equilibrium spectrum per bin, cm^3/s
+    def free_spectrum(self, temp):
+        return (self._w(temp, self.jf, self.ef) * (2 * self.jf + 1)) @ self.af
 
-    def rates(self, temp, f=None, frad=None, equilibrium=True):
-        """(k_total, k_far) in cm^3/s."""
+    def quasi_spectrum_equilibrium(self, temp):
+        return (self._w(temp, self.jq, self.eq) * (2 * self.jq + 1)) @ (0.5 * (self.p + self.q + self.r))
+
+    def _level_widths(self, perp, par):
+        """Emission rates of every quasibound level and |M|, for the e and f components."""
+        g = []
+        for a, z in ((self.p, self.zp), (self.q, self.zq), (self.r, self.zr)):
+            g.append((a @ perp)[:, None] * z + (a @ par)[:, None] * (1 - z))
+        return g[0] + g[2], g[1]
+
+    def quasi_levels(self, tensor=None, averaged=False):
+        """Per level: M-averaged effective product and far-field rates (1/s),
+        tun*G/(tun+G) and tun*G_rad/(tun+G)."""
         one = np.ones(NB)
-        f = one if f is None else f
-        frad = one if frad is None else frad
-        w = self._weights(temp)
-        if not equilibrium:
-            with np.errstate(divide="ignore", over="ignore"):   # tun = 0 or inf are valid limits
-                w = w / (1 + (self.a @ f) / self.tun)
-        s = w @ self.a
-        return s @ f, s @ frad
+        fp, fl, rp, rl = (one, one, one, one) if tensor is None else tensor
+        if averaged:
+            fp = fl = (fp + 2 * fl) / 3
+            rp = rl = (rp + 2 * rl) / 3
+        tun = np.maximum(self.tun, 1e-300)[:, None]
+        k = krad = 0.0
+        for g, grad in zip(self._level_widths(fp, fl), self._level_widths(rp, rl)):
+            k = k + 0.5 * (self.wm * tun * g / (tun + g)).sum(1)
+            krad = krad + 0.5 * (self.wm * tun * grad / (tun + g)).sum(1)
+        n = 2 * self.jq + 1
+        return k / n, krad / n
+
+    def rates(self, temp, tensor=None, equilibrium=False, averaged=False):
+        """(reaction rate, far-field photon rate). equilibrium=False: isolated pairs."""
+        one = np.ones(NB)
+        t = (one, one, one, one) if tensor is None else tensor
+        f, frad = (t[0] + 2 * t[1]) / 3, (t[2] + 2 * t[3]) / 3
+        s = self.free_spectrum(temp)
+        if equilibrium:
+            s = s + self.quasi_spectrum_equilibrium(temp)
+            return s @ f, s @ frad
+        w = self._w(temp, self.jq, self.eq) * (2 * self.jq + 1)
+        k, krad = self.quasi_levels(t, averaged)
+        return s @ f + w @ k, s @ frad + w @ krad
+
+    def far_field_spectrum(self, temp, tensor=None):
+        """Far-field photon spectrum per bin for isolated pairs."""
+        one = np.ones(NB)
+        fp, fl, rp, rl = (one, one, one, one) if tensor is None else tensor
+        out = self.free_spectrum(temp) * (rp + 2 * rl) / 3
+        w = self._w(temp, self.jq, self.eq)
+        tun = np.maximum(self.tun, 1e-300)[:, None]
+        ge, gf = self._level_widths(fp, fl)
+        for a, z, g in ((self.p, self.zp, ge), (self.r, self.zr, ge), (self.q, self.zq, gf)):
+            pop = 0.5 * self.wm * tun / (tun + g)                  # M-resolved populations
+            out = out + ((w * (pop * z).sum(1)) @ a) * rp + ((w * (pop * (1 - z)).sum(1)) @ a) * rl
+        return out

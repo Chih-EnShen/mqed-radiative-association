@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "Dimmer light, faster reaction: Macroscopic quantum electrodynamics of radiative association near absorbing media"
+title: "Absorption as a product channel: Macroscopic quantum electrodynamics of radiative association near lossy media"
 type: software
 authors:
   - family-names: Shen
     given-names: Chih-En
     affiliation: "University of California, Los Angeles"
-date-released: 2026-12-28
-version: 0.1.0
+date-released: 2026-12-29
+version: 0.2.0

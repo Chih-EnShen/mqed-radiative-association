@@ -1,14 +1,22 @@
 {
  "A_v0_lifetime_ns": 29.53904705894265,
- "k0_1000K": 1.394098491917318e-16,
- "k0_low_1000K": 2.4748163703315208e-17,
- "k0_300K": 2.478298490676037e-16,
+ "k0_isolated_1000K": 2.474816370100121e-17,
+ "k0_equilibrium_1000K": 1.3940984924048857e-16,
+ "quasibound_levels": 1801,
+ "quasibound_slower_than_emission": 1492,
+ "equilibrium_share_of_levels_with_tun_below_emission": 0.8217850064659141,
+ "equilibrium_share_of_all_quasibound": 0.8515975509392935,
+ "isolated_share_of_quasibound": 0.16402837026977102,
+ "spectrum_sum_check": 0.9999999999999999,
  "photon_eV_5_50_95": [
-  3.85,
-  5.63,
-  6.2700000000000005
+  4.53,
+  6.05,
+  6.43
  ],
- "photon_share_above_6.2eV": 0.08395796924798615,
+ "photon_share_above_6p2eV": 0.2540612311015185,
+ "largest_vacuum_emission_rate_per_s": 20526406.0,
+ "shift_over_hbar_Gamma0_at_that_point_5.6eV": -338.59416995670216,
+ "F_at_that_point_5.6eV": 30.134749638731527,
  "checks": {
   "shell_index_1_equals_bare": [
    [
@@ -23,11 +31,11 @@
   "shell_of_core_metal_equals_larger_sphere": [
    [
     982.2472258723197,
-    2.1308359267688335
+    2.130835926768833
    ],
    [
     982.2472258723197,
-    2.1308359267688335
+    2.130835926768833
    ]
   ],
   "lossless_total_equals_far": [
@@ -36,9 +44,8 @@
   ],
   "far_distance": [
    1.0000001085545682,
-   0.9999997315185236
+   0.9999997315185237
   ],
-  "8um_sphere_vs_plane_1.5754": 1.5768262367866086
- },
- "largest_vacuum_emission_rate_per_s": 20526405.74594188
+  "8um_sphere_vs_plane_1.5754": 1.5768262367866088
+ }
 }
